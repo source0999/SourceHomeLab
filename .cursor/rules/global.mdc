@@ -1,0 +1,28 @@
+---
+alwaysApply: true
+description: Spirit OS global architectural & stylistic constraints
+globs: ["**/*"]
+---
+
+# Spirit OS Global Rules
+
+## Next.js 15 Architecture (Non-Negotiable)
+- ALWAYS use `src/` directory layout
+- Default rendering = React Server Components (RSC)
+- Client Components ("use client") ONLY at the absolute leaves of the tree
+- Use Server Actions (`src/lib/actions/`) instead of API routes
+- Route Groups: `(dashboard)` and `(quarantine)` — never pollute URL paths
+- Tailwind v4: ALL design tokens live in `src/app/globals.css` @theme block
+
+## Blueprint-First Development
+- Before writing any component, reference `_blueprints/design_system.md`
+- Every new feature must have a matching blueprint entry
+
+## Performance (PM2 1.5G Constraint)
+- Minimize client bundle size aggressively
+- Heavy visualizations (D3, Framer Motion Orb) must be memoized Client Components
+- Use SWR for all live telemetry (NUT, Langfuse)
+
+## Documentation Style
+- Use intentionality comments with visual delimiters (───)
+- Include > **Extracted from:** and > **Design language:** headers
